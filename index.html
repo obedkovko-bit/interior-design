@@ -29,7 +29,6 @@
 
     .container { max-width: 540px; margin: 0 auto; padding: 16px; }
 
-    /* Hero */
     .hero {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -37,15 +36,8 @@
       padding: 18px;
       margin-bottom: 14px;
     }
-    .hero-top { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
-    .avatar {
-      width: 60px; height: 60px; border-radius: 50%; object-fit: cover;
-      background: var(--accent); color: #fff; font-weight: 700; font-size: 20px;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    .hero h1 { font-size: 19px; font-weight: 700; line-height: 1.2; }
-    .hero-sub { font-size: 13px; color: var(--accent); font-weight: 600; margin-top: 2px; }
-    .hero-bio { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+    .hero h1 { font-size: 20px; font-weight: 700; line-height: 1.25; }
+    .hero-sub { font-size: 13px; color: var(--accent); font-weight: 600; margin-top: 4px; margin-bottom: 14px; }
 
     .btn-primary {
       width: 100%; background: var(--accent); color: #fff; border: none;
@@ -55,7 +47,6 @@
     .btn-primary:active { background: var(--accent-dark); transform: scale(0.99); }
     .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    /* Tabs */
     .tabs {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
       background: #EAE5DC; padding: 4px; border-radius: 14px; margin-bottom: 16px;
@@ -70,7 +61,6 @@
     .section { display: none; }
     .section.active { display: block; }
 
-    /* Filters */
     .filters { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 14px; padding-bottom: 2px; }
     .chip {
       border: 1px solid var(--border); background: var(--surface); color: var(--text);
@@ -79,26 +69,37 @@
     }
     .chip.active { background: var(--text); color: #fff; border-color: var(--text); }
 
-    /* Project Cards */
     .project-card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); overflow: hidden; margin-bottom: 14px;
+      position: relative;
     }
-    .project-img-wrap {
-      width: 100%; height: 210px; background: linear-gradient(135deg, #D9CFC1, #B9AA96);
-      position: relative; display: flex; align-items: center; justify-content: center;
-      color: #fff; font-weight: 600; font-size: 14px;
+    .project-gallery {
+      display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+      width: 100%; height: 230px; background: #E6DFD3;
     }
-    .project-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .project-gallery::-webkit-scrollbar { display: none; }
+    .project-slide {
+      flex: 0 0 100%; width: 100%; height: 100%; scroll-snap-align: start;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 13px; text-align: center; padding: 16px;
+    }
+    .project-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .badge {
-      position: absolute; top: 12px; left: 12px; background: rgba(28, 27, 26, 0.78);
-      color: #fff; font-size: 12px; padding: 4px 10px; border-radius: 8px; backdrop-filter: blur(4px);
+      position: absolute; top: 12px; left: 12px; z-index: 2;
+      background: rgba(28, 27, 26, 0.78); color: #fff;
+      font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 8px;
+      backdrop-filter: blur(4px);
+    }
+    .swipe-hint {
+      position: absolute; top: 12px; right: 12px; z-index: 2;
+      background: rgba(255, 255, 255, 0.85); color: var(--text);
+      font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 8px;
     }
     .project-body { padding: 14px 16px; }
     .project-title { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
     .project-desc { font-size: 13px; color: var(--muted); }
 
-    /* Calculator & Form */
     .card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 16px; margin-bottom: 12px;
@@ -133,16 +134,16 @@
     }
     .style-tag.selected { border-color: var(--accent); background: var(--accent); color: #fff; }
 
-    input[type="text"], textarea {
+    textarea {
       width: 100%; border: 1.5px solid var(--border); border-radius: 12px;
       padding: 12px; font-size: 14px; font-family: inherit; background: var(--bg);
       color: var(--text); outline: none;
     }
-    input[type="text"]:focus, textarea:focus { border-color: var(--accent); background: #fff; }
+    textarea:focus { border-color: var(--accent); background: #fff; }
 
     .file-box {
       border: 1.5px dashed var(--accent); border-radius: 12px; padding: 14px;
-      text-align: center; background: #FDF9F6; cursor: pointer; font-size: 13px;
+      text-align: center; background: #FDF9F6; cursor: pointer; font-size: 13px; display: block;
     }
     .file-box input { display: none; }
 
@@ -155,31 +156,20 @@
 </head>
 <body>
   <div class="container">
-    <!-- Шапка дизайнера -->
     <div class="hero">
-      <div class="hero-top">
-        <div class="avatar" id="avatarBox">ДС</div>
-        <div>
-          <h1 id="designerName">Дизайн интерьеров</h1>
-          <div class="hero-sub" id="designerRole">Жилые и коммерческие пространства</div>
-        </div>
-      </div>
-      <p class="hero-bio" id="designerBio">
-        Создаю продуманные интерьеры, которые легко реализовать в жизни: от эргономичной планировки до авторского надзора.
-      </p>
+      <h1>Студия дизайна интерьеров</h1>
+      <div class="hero-sub">Проектирование жилых и коммерческих пространств</div>
       <button class="btn-primary" onclick="switchTab('audit')">
         Получить бесплатный разбор планировки
       </button>
     </div>
 
-    <!-- Навигация -->
     <div class="tabs">
-      <button class="tab-btn active" data-tab="portfolio" onclick="switchTab('portfolio')">Портфолио</button>
+      <button class="tab-btn active" data-tab="portfolio" onclick="switchTab('portfolio')">Примеры работ</button>
       <button class="tab-btn" data-tab="calc" onclick="switchTab('calc')">Калькулятор</button>
       <button class="tab-btn" data-tab="audit" onclick="switchTab('audit')">Заявка</button>
     </div>
 
-    <!-- Вкладка 1: Портфолио -->
     <div id="tab-portfolio" class="section active">
       <div class="filters">
         <button class="chip active" onclick="filterProjects('all', this)">Все проекты</button>
@@ -189,7 +179,6 @@
       <div id="projectsList"></div>
     </div>
 
-    <!-- Вкладка 2: Калькулятор -->
     <div id="tab-calc" class="section">
       <div class="card">
         <span class="label">1. Тип объекта</span>
@@ -206,7 +195,7 @@
             <div class="opt-title">Коммерция</div>
             <div class="opt-sub">Салон, офис, кафе</div>
           </div>
-          <div class="opt-card" data-val="Одна комната" onclick="selectOpt('objTypeGroup', this)">
+          <div class="opt-card" data-val="Отдельная зона" onclick="selectOpt('objTypeGroup', this)">
             <div class="opt-title">Отдельная зона</div>
             <div class="opt-sub">Кухня-гостиная / детская</div>
           </div>
@@ -242,14 +231,13 @@
       <div class="result-box">
         <div class="result-label">Предварительная стоимость проекта</div>
         <div class="result-price" id="priceOutput">137 500 ₽</div>
-        <div class="result-note" id="timeOutput">Ориентировочный срок разработки: 3–4 недели</div>
+        <div class="result-note" id="timeOutput">Ориентировочный срок: 2–3 недели</div>
         <button class="btn-primary" onclick="switchTab('audit')">
           Закрепить расчёт и получить разбор →
         </button>
       </div>
     </div>
 
-    <!-- Вкладка 3: Заявка и бесплатный разбор -->
     <div id="tab-audit" class="section">
       <div id="formContainer">
         <div class="card">
@@ -278,7 +266,7 @@
         </div>
 
         <button class="btn-primary" id="submitBtn" onclick="sendLead()">
-          Отправить заявку дизайнеру
+          Отправить заявку
         </button>
       </div>
 
@@ -286,7 +274,7 @@
         <div class="success-icon">✅</div>
         <h2 style="margin-bottom:8px;">Заявка отправлена!</h2>
         <p style="color:var(--muted); font-size:14px; margin-bottom:18px;">
-          Параметры объекта и расчёт уже у дизайнера. Свяжемся с вами в Telegram в ближайшее время.
+          Параметры объекта и расчёт получены. Свяжемся с вами в Telegram в ближайшее время.
         </p>
         <button class="chip" onclick="resetForm()">Отправить ещё одну заявку</button>
       </div>
@@ -294,79 +282,61 @@
   </div>
 
   <script>
-    // ==========================================
-    // НАСТРОЙКИ ПРИЛОЖЕНИЯ (ЗАПОЛНИ ЭТОТ БЛОК)
-    // ==========================================
     const CONFIG = {
       BOT_TOKEN: '9031295848:AAHhAho7kWxa7jlOUViTQWXAWLoR2FNkCZI',
       ADMIN_CHAT_ID: '1054258809',
 
-      DESIGNER: {
-        name: 'Анастасия • Дизайн интерьеров',
-        role: 'Жилые и коммерческие интерьеры',
-        bio: 'Проектирую функциональные квартиры, дома и коммерческие пространства. Помогу избежать дорогих ошибок на стройке.',
-        avatar: 'img/avatar.jpg', // Загрузи фото сестры в папку img или оставь так — появятся инициалы
-        initials: 'А.О.'
-      },
-
-      // Цены за 1 м² в рублях (можно поменять на актуальные)
       PRICES_PER_M2: {
         plan: 1000,
         basic: 2500,
         full: 4500
       },
 
-      // Примеры работ (картинки положи в папку img/ рядом с index.html)
+      // Пути ведут в корень репозитория рядом с index.html
       PROJECTS: [
         {
           title: 'Мужской барбершоп',
           category: 'commercial',
           area: '65 м²',
-          desc: 'Брутальный интерьер с зонированием рабочих мест, акцентным освещением и износостойкими материалами.',
-          image: 'img/barbershop.jpg'
+          desc: 'Зонирование рабочих мест, акцентное освещение и износостойкие материалы для коммерческого трафика.',
+          images: ['barbershop.jpg']
         },
         {
           title: 'Загородный жилой дом',
           category: 'residential',
           area: '140 м²',
           desc: 'Просторная кухня-гостиная с панорамными окнами, мастер-спальня и продуманные системы хранения.',
-          image: 'img/house.jpg'
+          images: ['house.jpg']
         },
         {
-          title: 'Концепт современной квартиры',
+          title: 'Двухкомнатная квартира',
           category: 'residential',
           area: '58 м²',
-          desc: 'Эргономичная перепланировка двушки: выделили гардеробную, постирочную и изолированную спальню.',
-          image: 'img/flat.jpg'
+          desc: 'Эргономичная перепланировка: выделили гардеробную, постирочную и изолированную спальню.',
+          images: ['flat.jpg']
         }
       ]
     };
 
-    // ==========================================
-    // ЛОГИКА РАБОТЫ ПРИЛОЖЕНИЯ
-    // ==========================================
     const tg = window.Telegram?.WebApp;
     if (tg) {
       tg.ready();
       tg.expand();
     }
 
-    // Инициализация профиля
-    document.getElementById('designerName').textContent = CONFIG.DESIGNER.name;
-    document.getElementById('designerRole').textContent = CONFIG.DESIGNER.role;
-    document.getElementById('designerBio').textContent = CONFIG.DESIGNER.bio;
-    const avatarBox = document.getElementById('avatarBox');
-    avatarBox.innerHTML = `<img src="${CONFIG.DESIGNER.avatar}" class="avatar" onerror="this.remove(); document.getElementById('avatarBox').textContent='${CONFIG.DESIGNER.initials}';">`;
-
-    // Рендер портфолио
     function renderProjects(filter = 'all') {
       const list = document.getElementById('projectsList');
       const filtered = filter === 'all' ? CONFIG.PROJECTS : CONFIG.PROJECTS.filter(p => p.category === filter);
       list.innerHTML = filtered.map(p => `
         <div class="project-card">
-          <div class="project-img-wrap">
-            <span class="badge">${p.category === 'commercial' ? 'Коммерция' : 'Жилой объект'} • ${p.area}</span>
-            <img src="${p.image}" alt="${p.title}" onerror="this.style.display='none'; this.parentElement.insertAdjacentHTML('beforeend', '<span>Фото: ${p.image}</span>');" />
+          <span class="badge">${p.category === 'commercial' ? 'Коммерция' : 'Жилой объект'} • ${p.area}</span>
+          ${p.images.length > 1 ? `<span class="swipe-hint">1 / ${p.images.length} →</span>` : ''}
+          <div class="project-gallery">
+            ${p.images.map(src => `
+              <div class="project-slide">
+                <img src="${src}" alt="${p.title}" onerror="this.outerHTML='Не найден файл <b>${src}</b> в корне репозитория';" />
+              </div>
+            `).join('')}
           </div>
           <div class="project-body">
             <div class="project-title">${p.title}</div>
@@ -425,11 +395,6 @@
     }
 
     async function sendLead() {
-      if (CONFIG.BOT_TOKEN.includes('ВСТАВЬ_СЮДА') || CONFIG.ADMIN_CHAT_ID.includes('ВСТАВЬ_СЮДА')) {
-        alert('Ошибка настройки: вставь BOT_TOKEN и ADMIN_CHAT_ID в начале файла index.html');
-        return;
-      }
-
       const btn = document.getElementById('submitBtn');
       btn.disabled = true;
       btn.textContent = 'Отправляем...';
@@ -490,10 +455,10 @@
         document.getElementById('formContainer').style.display = 'none';
         document.getElementById('successScreen').style.display = 'block';
       } catch (e) {
-        alert('Не удалось отправить заявку. Проверь, что ты нажал /start в боте и правильно указал токен и ID.');
+        alert('Не удалось отправить заявку. Проверь, что ты нажал /start в боте.');
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Отправить заявку дизайнеру';
+        btn.textContent = 'Отправить заявку';
       }
     }
 
